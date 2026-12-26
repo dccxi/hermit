@@ -1,25 +1,20 @@
 baseURL = "https://example.com"
-languageCode = "en-us"
+locale = "en-US"
 defaultContentLanguage = "en"
 title = "Hugo Hermit"
 theme = "hermit"
 # enableGitInfo = true
-pygmentsCodefences  = true
-pygmentsUseClasses  = true
 # hasCJKLanguage = true  # If Chinese/Japanese/Korean is your main content language, enable this to make wordCount works right.
 rssLimit = 10  # Maximum number of items in the RSS feed.
 copyright = "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License." # This message is only used by the RSS template.
 enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/functions/emojify/
-# googleAnalytics = "UA-123-45"
-# disqusShortname = "yourdiscussshortname"
 
-[author]
+[params.author]
   name = "John Doe"
 
-[blackfriday]
-  # hrefTargetBlank = true
-  # noreferrerLinks = true
-  # nofollowLinks = true
+[markup.highlight]
+  codeFences = true
+  noClasses = false
 
 [taxonomies]
   tag = "tags"

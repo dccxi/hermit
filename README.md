@@ -22,18 +22,22 @@ Hermit is a minimal and fast theme for Hugo. It's built for bloggers who want a 
 
 ## Getting started
 
+### Hugo versions
+
+This fork targets Hugo 0.173.1 with [Dart Sass](https://gohugo.io/functions/css/sass/). It also builds with Hugo Extended 0.111.3 and 0.147.7. Set `locale` in your site configuration and move the old `[author]` table to `[params.author]`. An individual post can still set its own `author` in front matter.
+
 ### Installation
 
 Run this command from the root of your Hugo directory:
 
 ```bash
-$ git clone https://github.com/Track3/hermit.git themes/hermit
+$ git clone https://github.com/dccxi/hermit.git themes/hermit
 ```
 
 Or, if your Hugo site is already in git, you can include this repository as a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules). This makes it easier to update this theme. For this you need to run:
 
 ```bash
-$ git submodule add https://github.com/Track3/hermit.git themes/hermit
+$ git submodule add https://github.com/dccxi/hermit.git themes/hermit
 ```
 
 Alternatively, if you are not familiar with git, you can download the theme as a `.zip` file, unzip the theme contents, and then move the unzipped source into your `themes` directory.
@@ -95,7 +99,9 @@ If you prefer to use different analytics system other than google analytics, the
 
 #### Customize CSS
 
-If you'd like to customize theme color or fonts, you can simply override `assets/scss/_predefined.scss`, by simply copy it to site's root (keep the same relative path) then edit those variables. But keep in mind, you'll need **Hugo extended version** which has the ability to rebuild SCSS. You don't have to use extended version in production but in this case it's necessary to make sure the `resources` folder is committed and "up to date" (by running `hugo` or `hugo server` locally using the extended version). But anyway, always use the extended version if you can.
+To customize the theme colors or fonts, copy `assets/scss/_predefined.scss` into the same path in your site and edit it there.
+
+Hugo 0.173.1 uses Dart Sass. If the deployment host lacks Dart Sass, run `hugo` locally with Dart Sass installed and commit the resulting `resources/_gen/assets/scss/hermit.scss*.content` and matching `.json` in your site. Refresh both after changing styles, Sass settings or Hugo versions.
 
 For adding other custom CSS to the theme, you can assign an array of references in `config.toml` like following:
 ```
