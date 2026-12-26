@@ -1,0 +1,10 @@
+{{- /* Combine the SCSS in order for both LibSass and Dart Sass. */ -}}
+{{- $sources := slice
+	(resources.Get "scss/_predefined.scss")
+	(resources.Get "scss/_normalize.scss")
+	(resources.Get "scss/_syntax.scss")
+	(resources.Get "scss/_animate.scss")
+	(resources.Get "scss/style.scss")
+-}}
+{{- $scss := $sources | resources.Concat "scss/hermit.scss" | resources.ExecuteAsTemplate "css/style.css" . -}}
+{{- return ($scss | toCSS | minify | fingerprint) -}}

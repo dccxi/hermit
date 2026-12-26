@@ -11,7 +11,7 @@ features = [
   "google analytics",
   "disqus"
 ]
-min_version = 0.43
+min_version = "0.111.3"
 
 [author]
   name = "Track3"
